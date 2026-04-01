@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Ágil Nexus</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilos adicionais mínimos para garantir ocultação das abas */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans text-gray-800 p-6">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2 flex items-center justify-center">
+                <i data-lucide="layout-dashboard" class="mr-3 text-blue-600" style="width: 32px; height: 32px;"></i>
+                ERP Nexus: Organização & Metodologia
+            </h1>
+            <p class="text-gray-600">Simulador interativo do fluxo de trabalho das 8 Startups (Grupos)</p>
+        </header>
+
+        <!-- Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="switchTab('hierarquia')" id="btn-hierarquia" class="tab-btn active flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-blue-600 text-white shadow-md">
+                <i data-lucide="users" class="mr-2" style="width: 18px; height: 18px;"></i> Estrutura da Turma
+            </button>
+            <button onclick="switchTab('fluxo')" id="btn-fluxo" class="tab-btn flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200">
+                <i data-lucide="clock" class="mr-2" style="width: 18px; height: 18px;"></i> Fluxo Diário
+            </button>
+            <button onclick="switchTab('kanban-mestre')" id="btn-kanban-mestre" class="tab-btn flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200">
+                <i data-lucide="kanban-square" class="mr-2" style="width: 18px; height: 18px;"></i> Notion Mestre (Prof)
+            </button>
+            <button onclick="switchTab('kanban-grupo')" id="btn-kanban-grupo" class="tab-btn flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200">
+                <i data-lucide="kanban-square" class="mr-2" style="width: 18px; height: 18px;"></i> Notion Grupo (Alunos)
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+            
+            <!-- TAB: HIERARQUIA -->
+            <div id="tab-hierarquia" class="tab-content active p-8">
+                <h2 class="text-2xl font-bold mb-6 border-b pb-2 flex items-center">
+                    <i data-lucide="users" class="mr-2 text-blue-500"></i> Aceleradora Nexus (31 Alunos)
+                </h2>
+                
+                <div class="flex flex-col items-center">
+                    <!-- Professor -->
+                    <div class="bg-slate-800 text-white p-4 rounded-lg w-64 text-center shadow-lg relative z-10 border-b-4 border-blue-500">
+                        <p class="font-bold text-lg">👨‍🏫 Professores</p>
+                        <p class="text-xs text-slate-300">Product Owners / Arquitetos</p>
+                    </div>
+                    <div class="h-8 w-1 bg-gray-300"></div>
+                    
+                    <!-- Grupos Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl relative">
+                        <div class="absolute top-0 left-1/2 w-[66%] h-1 bg-gray-300 -translate-x-1/2 hidden md:block"></div>
+                        
+                        <!-- Grupo 1 (Detalhado) -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 shadow-sm relative pt-6 md:pt-5">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-1 h-3 bg-gray-300 hidden md:block"></div>
+                            <h3 class="text-center font-bold text-blue-800 text-lg mb-4">🚀 Grupo 1</h3>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded border border-gray-200 shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 rounded-full bg-blue-500 mr-2"></div>
+                                        <span class="font-semibold text-sm">Dupla A</span>
+                                    </div>
+                                    <span class="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">Prod / Estoque</span>
+                                </div>
+                                <div class="bg-white p-3 rounded border border-gray-200 shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 rounded-full bg-orange-500 mr-2"></div>
+                                        <span class="font-semibold text-sm">Dupla B</span>
+                                    </div>
+                                    <span class="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">Cli / Vendas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 2 -->
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 shadow-sm opacity-70 relative">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-1 h-3 bg-gray-300 hidden md:block"></div>
+                            <h3 class="text-center font-bold text-gray-600 text-lg mb-4">🚀 Grupo 2</h3>
+                            <div class="space-y-3 text-center text-sm text-gray-500 italic py-4">
+                                Estrutura idêntica<br/>(Dupla A e Dupla B)
+                            </div>
+                        </div>
+
+                        <!-- Grupos 3-8 -->
+                        <div class="bg-gray-50 border border-gray-200 border-dashed rounded-xl p-5 shadow-sm opacity-60 relative flex items-center justify-center">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-1 h-3 bg-gray-300 hidden md:block"></div>
+                            <h3 class="text-center font-bold text-gray-500 text-lg">🚀 Grupos 3 a 8...</h3>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-indigo-50 border-l-4 border-indigo-400 p-4 rounded text-sm text-indigo-800 w-full max-w-4xl">
+                        <strong>⚙️ Stack Tecnológica:</strong> Backend em C# .NET | Frontend em <strong>JS Puro (Vanilla JS) + HTML/CSS</strong> | Banco em SQL Server
+                    </div>
+
+                    <div class="mt-4 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded text-sm text-yellow-800 w-full max-w-4xl">
+                        <strong>Nota:</strong> As Duplas A e B não são "Equipe de Back" e "Equipe de Front". Ambas são Fullstack, mas dividem o sistema por <strong>Funcionalidade (Feature Pairs)</strong> para evitar conflito de código no Git.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: FLUXO DIÁRIO -->
+            <div id="tab-fluxo" class="tab-content p-8">
+                 <h2 class="text-2xl font-bold mb-6 border-b pb-2 flex items-center">
+                    <i data-lucide="clock" class="mr-2 text-blue-500"></i> Ritos Ágeis (8 Horas de Encontro)
+                </h2>
+                
+                <div class="relative border-l-2 border-blue-200 ml-4 md:ml-10 space-y-8 pb-4">
+                    
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-blue-500 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="users" class="text-blue-600" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded mb-2 inline-block">07:30 - 08:00</span>
+                            <h3 class="text-lg font-bold text-gray-800">Town Hall (Daily Coletiva)</h3>
+                            <p class="text-gray-600 mt-1">Professor projeta o <em>Notion Mestre</em>. Explica o objetivo do dia (Ex: "Hoje faremos o CRUD de Produtos"). Tira dúvidas gerais da demanda.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-orange-500 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="users" class="text-orange-600" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded mb-2 inline-block">08:00 - 08:15</span>
+                            <h3 class="text-lg font-bold text-gray-800">Squad Daily</h3>
+                            <p class="text-gray-600 mt-1">Os grupos se reúnem em suas mesas. Abrem o <em>Notion do Grupo</em>, quebram a meta do dia em tarefas técnicas e distribuem entre a Dupla A e Dupla B.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-red-500 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="server" class="text-red-600" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded mb-2 inline-block">08:15 - 11:30</span>
+                            <h3 class="text-lg font-bold text-gray-800">Sprint Matutina</h3>
+                            <p class="text-gray-600 mt-1">Foco em codificação pesada (geralmente Banco de Dados e Backend). Pair Programming (2 alunos num mesmo PC ou lado a lado).</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-gray-300 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="clock" class="text-gray-400" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded mb-2 inline-block">11:30 - 13:30</span>
+                            <h3 class="text-lg font-bold text-gray-500 italic">Intervalo</h3>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-purple-500 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="monitor-smartphone" class="text-purple-600" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded mb-2 inline-block">13:30 - 16:30</span>
+                            <h3 class="text-lg font-bold text-gray-800">Sprint Vespertina</h3>
+                            <p class="text-gray-600 mt-1">Foco em Integração (Frontend chamando a API com JS Puro via Fetch), manipulação do DOM, layout visual e resolução de bugs.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[41px] bg-white border-2 border-green-500 rounded-full p-1.5 shadow-sm">
+                            <i data-lucide="check-circle-2" class="text-green-600" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="pl-6">
+                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded mb-2 inline-block">16:30 - 17:30</span>
+                            <h3 class="text-lg font-bold text-gray-800">Code Review & Checkout</h3>
+                            <p class="text-gray-600 mt-1">Dupla A olha o código da B. Fazem o <code class="bg-gray-100 px-1 rounded">git merge</code>. Chamam o professor para validar e movem o Card no Notion Mestre para "Concluído".</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB: KANBAN MESTRE -->
+            <div id="tab-kanban-mestre" class="tab-content p-8 h-full bg-slate-50">
+                <div class="flex justify-between items-center mb-6 border-b border-slate-200 pb-2">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <i data-lucide="layout-dashboard" class="mr-2 text-slate-700"></i> Notion Mestre (Visão Prof)
+                    </h2>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Apenas Leitura para Alunos</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-6">Neste quadro, controlamos "O Quê" deve ser feito (Épicos e Módulos). Não há código aqui, apenas entregas de valor.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Coluna 1 -->
+                    <div class="bg-slate-200/50 rounded-lg p-3 min-h-[400px]">
+                        <h3 class="font-bold text-slate-700 mb-3 flex items-center"><span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span> Backlog (Fila)</h3>
+                        
+                        <div class="bg-white p-3 rounded shadow-sm border border-slate-200 mb-3 cursor-not-allowed opacity-80">
+                            <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded uppercase tracking-wider mb-2 block w-max">Fase 3</span>
+                            <p class="font-bold text-sm text-slate-800 mb-1">Módulo: Logística (Saídas)</p>
+                            <p class="text-xs text-slate-500">Baixa de estoque e romaneio de separação.</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-slate-200 mb-3 cursor-not-allowed opacity-80">
+                            <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded uppercase tracking-wider mb-2 block w-max">Fase 2</span>
+                            <p class="font-bold text-sm text-slate-800 mb-1">Módulo: Motor Fiscal</p>
+                            <p class="text-xs text-slate-500">Parametrização de alíquotas e cálculo no pedido.</p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2 -->
+                    <div class="bg-slate-200/50 rounded-lg p-3 min-h-[400px]">
+                        <h3 class="font-bold text-blue-700 mb-3 flex items-center"><span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span> Em Andamento</h3>
+                        
+                        <div class="bg-white p-3 rounded shadow-sm border-l-4 border-l-blue-500 mb-3">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded uppercase tracking-wider mb-2 block w-max">Fase 1 (Atual)</span>
+                            <p class="font-bold text-sm text-slate-800 mb-2">Módulo: Cadastros Base</p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <div class="flex items-center"><input type="checkbox" class="mr-2" disabled /> Telas CRUD (HTML/CSS/JS)</div>
+                                <div class="flex items-center"><input type="checkbox" class="mr-2" disabled /> Integração via Fetch API</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 3 -->
+                    <div class="bg-slate-200/50 rounded-lg p-3 min-h-[400px]">
+                        <h3 class="font-bold text-orange-600 mb-3 flex items-center"><span class="w-2 h-2 rounded-full bg-orange-500 mr-2"></span> Validação Prof.</h3>
+                    </div>
+
+                    <!-- Coluna 4 -->
+                    <div class="bg-slate-200/50 rounded-lg p-3 min-h-[400px]">
+                        <h3 class="font-bold text-green-700 mb-3 flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span> Concluído</h3>
+                        
+                        <div class="bg-slate-50 p-3 rounded shadow-sm border border-slate-200 mb-3 opacity-70">
+                            <p class="font-bold text-sm text-slate-800 mb-1 line-through">Setup do Ambiente</p>
+                            <p class="text-xs text-slate-500">Repositório e BD inicializados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: KANBAN GRUPO -->
+            <div id="tab-kanban-grupo" class="tab-content p-8 h-full bg-blue-50/30">
+                <div class="flex justify-between items-center mb-6 border-b border-blue-100 pb-2">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <i data-lucide="kanban-square" class="mr-2 text-blue-600"></i> Notion do Grupo (Visão Aluno)
+                    </h2>
+                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center">
+                       Interativo <i data-lucide="play-circle" class="ml-1" style="width: 12px; height: 12px;"></i>
+                    </span>
+                </div>
+                <p class="text-sm text-slate-500 mb-6">Aqui os alunos quebram o "Módulo de Cadastros" em <strong>Tarefas Técnicas</strong>. Clique nas setas para mover os cards.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="kanban-board">
+                    <!-- Conteúdo gerado via JS -->
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Script Application Logic -->
+    <script>
+        // Inicializar ícones da Lucide
+        lucide.createIcons();
+
+        // Lógica de Abas
+        function switchTab(tabId) {
+            // Esconder todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Resetar botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-600 hover:bg-gray-100 border border-gray-200";
+            });
+
+            // Ativar conteúdo atual
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            // Ativar botão atual
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.className = "tab-btn active flex items-center px-4 py-2 rounded-lg font-medium transition-colors bg-blue-600 text-white shadow-md";
+        }
+
+        // Lógica Kanban
+        let groupTasks = [
+            { id: 1, title: 'Tabela Produtos (JS Puro)', type: 'FRONT', owner: 'Dupla A', status: 'todo' },
+            { id: 2, title: 'Formulário Clientes (DOM)', type: 'FRONT', owner: 'Dupla B', status: 'todo' },
+            { id: 3, title: 'Controller Produtos', type: 'BACK', owner: 'Dupla A', status: 'doing' },
+            { id: 4, title: 'Controller Clientes', type: 'BACK', owner: 'Dupla B', status: 'doing' },
+            { id: 5, title: 'Inserir Dados Seed', type: 'BANCO', owner: 'Dupla A', status: 'review' },
+            { id: 6, title: 'Configuração do EF', type: 'BACK', owner: 'Dupla A', status: 'done' },
+            { id: 7, title: 'Requisição Fetch API', type: 'INTEGRA', owner: 'Dupla B', status: 'done' },
+        ];
+
+        function getTypeColor(type) {
+            switch(type) {
+                case 'FRONT': return 'bg-orange-100 text-orange-700 border-orange-200';
+                case 'BACK': return 'bg-red-100 text-red-700 border-red-200';
+                case 'BANCO': return 'bg-green-100 text-green-700 border-green-200';
+                case 'INTEGRA': return 'bg-purple-100 text-purple-700 border-purple-200';
+                default: return 'bg-gray-100 text-gray-700 border-gray-200';
+            }
+        }
+
+        function getTypeIcon(type) {
+            switch(type) {
+                case 'FRONT': return 'monitor-smartphone';
+                case 'BACK': return 'server';
+                case 'BANCO': return 'database';
+                default: return 'file';
+            }
+        }
+
+        window.moveTask = function(taskId, newStatus) {
+            groupTasks = groupTasks.map(task => 
+                task.id === taskId ? { ...task, status: newStatus } : task
+            );
+            renderKanban();
+        };
+
+        function renderKanban() {
+            const board = document.getElementById('kanban-board');
+            board.innerHTML = '';
+
+            // Colunas setup
+            const columns = {
+                todo: { id: 'todo', title: '📝 A Fazer (To Do)', bg: 'bg-slate-100 border-slate-200 text-slate-700' },
+                doing: { id: 'doing', title: '👨‍💻 Em Progresso', bg: 'bg-blue-50 border-blue-100 text-blue-800' },
+                review: { id: 'review', title: '🧪 Code Review', bg: 'bg-orange-50 border-orange-100 text-orange-800' },
+                done: { id: 'done', title: '✅ Feito (Done)', bg: 'bg-green-50 border-green-100 text-green-800' }
+            };
+
+            for (const [key, col] of Object.entries(columns)) {
+                let colHtml = `
+                    <div class="rounded-lg p-3 min-h-[400px] border ${col.bg}">
+                        <h3 class="font-bold mb-3 text-sm flex items-center">${col.title}</h3>
+                `;
+
+                const colTasks = groupTasks.filter(t => t.status === key);
+                
+                colTasks.forEach(task => {
+                    let actionButton = '';
+                    let statusLabel = '';
+                    let cardOpacityClass = key === 'done' ? 'opacity-70 grayscale-[30%]' : '';
+                    let textDecoration = key === 'done' ? 'line-through' : '';
+                    let borderLeftClass = '';
+
+                    if (key === 'todo') {
+                        actionButton = `<button onclick="moveTask(${task.id}, 'doing')" class="text-blue-500 hover:bg-blue-50 p-1 rounded" title="Mover para Progresso"><i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></button>`;
+                    } else if (key === 'doing') {
+                        actionButton = `<button onclick="moveTask(${task.id}, 'review')" class="text-orange-500 hover:bg-orange-50 p-1 rounded" title="Mover para Review"><i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></button>`;
+                        statusLabel = `<span class="text-[10px] bg-blue-100 text-blue-700 px-1 rounded animate-pulse">Coding...</span>`;
+                        borderLeftClass = 'border-l-2 border-l-blue-400';
+                    } else if (key === 'review') {
+                        actionButton = `<button onclick="moveTask(${task.id}, 'done')" class="text-green-500 hover:bg-green-50 p-1 rounded" title="Aprovar (Mover para Feito)"><i data-lucide="check-circle-2" style="width: 14px; height: 14px;"></i></button>`;
+                        statusLabel = `<span class="flex items-center text-[10px] bg-orange-100 text-orange-700 px-1 rounded"><i data-lucide="file-search" class="mr-1" style="width: 10px; height: 10px;"></i> PR Aberto</span>`;
+                        borderLeftClass = 'border-l-2 border-l-orange-400';
+                    }
+
+                    colHtml += `
+                        <div class="bg-white p-3 rounded shadow-sm border border-slate-200 mb-3 hover:shadow-md transition-shadow ${cardOpacityClass} ${borderLeftClass}">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold px-2 py-0.5 border rounded flex items-center ${getTypeColor(task.type)}">
+                                    <i data-lucide="${getTypeIcon(task.type)}" class="mr-1" style="width: 14px; height: 14px;"></i> ${task.type}
+                                </span>
+                                ${actionButton}
+                            </div>
+                            <p class="font-bold text-sm text-slate-800 mb-2 ${textDecoration}">${task.title}</p>
+                            <div class="flex items-center justify-between text-xs text-slate-500">
+                                <span class="flex items-center"><i data-lucide="users" class="mr-1" style="width: 12px; height: 12px;"></i> ${task.owner}</span>
+                                ${statusLabel}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                colHtml += `</div>`;
+                board.innerHTML += colHtml;
+            }
+
+            // Re-inicializar ícones para o HTML dinâmico
+            lucide.createIcons();
+        }
+
+        // Renderizar Kanban inicial
+        document.addEventListener('DOMContentLoaded', () => {
+            renderKanban();
+        });
+
+    </script>
+</body>
+</html>
